@@ -44,8 +44,8 @@ def _setup_logging() -> None:
     root.setLevel(logging.INFO)
     root.addHandler(handler)
     # qwen_tts imports `sox`, which warns at length that the SoX program is missing; the app
-    # never calls SoX.
-    logging.getLogger("sox").setLevel(logging.ERROR)
+    # never calls SoX. A filter, because importing `sox` resets that logger's level.
+    logging.getLogger("sox").addFilter(lambda record: record.levelno >= logging.ERROR)
     if not paths.is_frozen():
         console = logging.StreamHandler()
         console.setFormatter(logging.Formatter("%(levelname)s %(name)s: %(message)s"))
