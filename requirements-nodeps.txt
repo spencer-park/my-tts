@@ -1,0 +1,2 @@
+# Installed with: pip install --no-deps -r requirements-nodeps.txt
+qwen-tts==0.1.1
