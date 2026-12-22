@@ -1,29 +1,4 @@
-# Reference copy of jamiepine/voicebox (its own git repo, read-only reference)
-/reference/
-
-# Python
-.venv/
-__pycache__/
-*.py[cod]
-*.egg-info/
-.pytest_cache/
-.ruff_cache/
-
-# Build output
-/build/
-/dist/
-/packaging/output/
-
-# Voice folders are large model checkpoints: never commit them
-/voices/
-*.safetensors
-
-# Training recordings are personal voice data
+# Personal voice data stays on this PC: never commit recordings or trained voices
 *.mp3
-
-# Local scratch
-*.log
-
-# Trained voice model: kept out of main (see the sonycast branch plan)
-claudedocs/03 음성학습모델/sonycast_qwen_tts/
-claudedocs/03 음성학습모델/sonycast_qwen_tts.zip
+*.safetensors
+*.zip
